@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriYield | Yield Assessment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- Branding/header section. -->
+  <header>
+    <div class="brand"><span class="logo">🌱</span><div><h1>AgriYield</h1><p>Farm yield assessment</p></div></div>
+    <span class="tag">BANKING & FINANCE</span>
+  </header>
+  <!-- Main page navigation. -->
+  <nav class="main-nav">
+    <a href="index.html">Prediction</a>
+    <a href="history.html">Assessment History</a>
+    <a href="dashboard.html">Dashboard</a>
+</nav>
+  <!-- Main prediction page content. -->
+  <main>
+    <section class="intro"><h2>Agricultural assessment</h2><p>Enter the farm details to estimate crop yield using historical agricultural data.</p></section>
+    <!-- Input panel: the user selects the location, soil, and crop. -->
+    <section class="panel">
+      <h3>Farm details</h3>
+      <div class="grid">
+        <div class="field"><label for="state">State</label><select id="state"><option value="">Select state</option></select></div>
+        <div class="field"><label for="district">District</label><select id="district"><option value="">Select district</option></select></div>
+        <div class="field"><label for="soil">Soil type</label><select id="soil"><option value="">Select soil</option></select></div>
+        <div class="field"><label for="crop">Crop</label><select id="crop"><option value="">Select crop</option></select></div>
+        <div class="field">
+          <label for="season">Season</label>
+          <select id="season" required>
+            <option value="">Select season</option>
+            <option value="Kharif">Kharif</option>
+            <option value="Rabi">Rabi</option>
+            <option value="Whole Year">Whole Year</option>
+          </select>
+        </div>
+      </div>
+      <button id="estimate" class="primary">Predict yield</button>
+    </section>
+
+    
+<!-- Results and optional financial estimate panel, shown after prediction. -->
+<section id="resultPanel" class="panel hidden">
+  <h3>Prediction result</h3>
+
+  <div class="result-grid">
+    <div class="result">
+      <p>Predicted yield</p>
+      <strong id="yieldResult">—</strong>
+    </div>
+  </div>
+
+  <p class="small">
+    Predicted yield is estimated using the agricultural data and trained model.
+  </p>
+
+  <div class="panel">
+    <h3>Suggested Loan Amount</h3>
+
+    <div class="grid">
+      <div class="field">
+        <label for="area">Farm area (hectares)</label>
+        <input id="area" type="number" min="0" step="any" placeholder="Enter farm area">
+      </div>
+
+      <div class="field">
+        <label for="price">Crop selling price (₹ per kg)</label>
+        <input id="price" type="number" min="0" step="any" placeholder="Enter price per kg">
+      </div>
+    </div>
+
+    <button id="calculateFinance" class="primary">
+      Calculate production and revenue
+    </button>
+
+    <div class="result-grid">
+      <div class="result">
+        <p>Estimated total production</p>
+        <strong id="productionResult">—</strong>
+      </div>
+
+      <div class="result">
+        <p>Estimated revenue</p>
+        <strong id="revenueResult">—</strong>
+      </div>
+      <div class="result">
+        <p>Illustrative Loan Amount</p>
+        <strong id="loanResult">—</strong>
+      </div>
+    </div>
+  </div>
+
+
+  <button id="newAssessment" class="secondary">New assessment</button>
+</section>
+    
+    <!-- Feedback area for errors and success messages. -->
+    <div id="message" class="message"></div>
+  </main>
+  <!-- Footer. -->
+  <footer>AgriYield · Decision-support prototype</footer>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

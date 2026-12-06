@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriYield Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f5f7f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .dashboard {
+            width: 95%;
+            margin: 30px auto;
+        }
+
+        .dashboard-header {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header p {
+            color: #666;
+        }
+
+        .dashboard-nav {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-nav a {
+            text-decoration: none;
+            padding: 10px 15px;
+            background: #e5eee5;
+            color: #234b32;
+            border-radius: 5px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+        }
+
+        .recent-container {
+            margin-top: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .recent-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .recent-container th,
+        .recent-container td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .recent-container th {
+            background: #f2f2f2;
+        }
+
+        #dashboardMessage {
+            color: #b00020;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Dashboard title and introductory text. -->
+        <div class="dashboard-header">
+            <h1>AgriYield Dashboard</h1>
+            <p>A summary of saved crop yield assessments.</p>
+        </div>
+
+        <!-- Navigation between the three application pages. -->
+        <div class="dashboard-nav">
+            <a href="index.html">Prediction</a>
+            <a href="history.html">Assessment History</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+
+        <!-- Button to reload chart and recent assessment data. -->
+        <button onclick="loadDashboard()">Refresh Dashboard</button>
+
+        <p id="dashboardMessage"></p>
+
+        <!-- Charts -->
+        <!-- Remaining chart: assessment counts by crop. -->
+        <div class="charts-grid">
+
+            <div class="chart-card">
+                <h2>Crop Assessment Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="cropChart"></canvas>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Recent Assessments -->
+        <!-- Table showing the latest saved assessments. -->
+        <div class="recent-container">
+            <h2>Recent Assessments</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>State</th>
+                        <th>District</th>
+                        <th>Crop</th>
+                        <th>Yield (kg/ha)</th>
+                        
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentTable">
+                    <tr>
+                        <td colspan="6">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

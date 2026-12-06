@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriYield Assessment History</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .history-container {
+            width: 95%;
+            margin: 30px auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .history-container h1 {
+            margin-bottom: 10px;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .filter-container input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            min-width: 150px;
+        }
+
+        .filter-container button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .action-btn {
+            padding: 6px 10px;
+            margin: 3px;
+            cursor: pointer;
+        }
+
+        #detailsModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        #detailsContent p {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        .main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 12px;
+}
+
+.main-nav a {
+    color: black;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 7px;
+    transition: 0.3s ease;
+}
+
+.main-nav a:hover {
+    background: rgb(216, 211, 211);
+}
+
+/* Active Navigation */
+.main-nav a.active {
+    background: #008000;
+    color: #ffffff;
+}
+
+.main-nav a.active:hover {
+    background: #006400;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- History page content, including search, table, and actions. -->
+    <div class="history-container">
+
+        <h1>Assessment History</h1>
+        <nav class="main-nav">
+    <a href="index.html">Prediction</a>
+    <a href="history.html">Assessment History</a>
+    <a href="dashboard.html">Dashboard</a>
+</nav>
+        <p>Previously saved crop yield assessments</p>
+
+        <!-- Search/filter controls and refresh/export actions. -->
+        <div class="filter-container">
+            <input type="text" id="searchState" placeholder="Search State">
+            <input type="text" id="searchDistrict" placeholder="Search District">
+            <input type="text" id="searchCrop" placeholder="Search Crop">
+
+            <button onclick="filterAssessments()">Search</button>
+            <button onclick="resetFilters()">Reset</button>
+            <button onclick="loadAssessments()">Refresh</button>
+            <button onclick="exportAssessments()">Export to CSV</button>
+        </div>
+
+        <!-- Assessment results table. -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>State</th>
+                    <th>District</th>
+                    <th>Crop</th>
+                    <th>Yield (kg/ha)</th>
+                    <th>Area (ha)</th>
+                    <th>Production (kg)</th>
+                    <th>Revenue (₹)</th>
+                    <th>Financing Estimate (₹)</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="assessmentTable">
+                <tr>
+                    <td colspan="11">Loading assessments...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p id="message"></p>
+
+    </div>
+
+    <!-- Assessment Details Modal -->
+    <div id="detailsModal">
+        <div class="modal-content">
+
+            <h2>Assessment Details</h2>
+
+            <div id="detailsContent"></div>
+
+            <button class="close-btn" onclick="closeDetails()">Close</button>
+
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="history.js"></script>
+
+</body>
+</html>
